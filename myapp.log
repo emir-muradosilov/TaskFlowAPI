@@ -1,0 +1,4 @@
+2026-03-30 18:53:25,184 - asyncio - DEBUG - Using selector: SelectSelector
+2026-03-30 19:45:52,030 - asyncio - DEBUG - Using selector: SelectSelector
+2026-03-30 20:23:51,167 - asyncio - DEBUG - Using selector: SelectSelector
+2026-03-30 20:23:56,731 - asyncio - DEBUG - Using selector: SelectSelector
