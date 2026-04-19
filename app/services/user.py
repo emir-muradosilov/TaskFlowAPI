@@ -15,7 +15,7 @@ class UserService:
         hashed_password = hash_password(user_data.password)
 
         role_repo = RoleRepository(self.user.db)
-        role = await role_repo.check_role('user')
+        role = await role_repo.get_role_by_name('user')
 
         if not role:
             raise ValueError('Default role not found')
@@ -23,7 +23,7 @@ class UserService:
         user = await self.user.create_user(
             email = user_data.email,
             hashed_password = hashed_password,
-            role = role.id
+            role_id = role.id
         )
         return user
 

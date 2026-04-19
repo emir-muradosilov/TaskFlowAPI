@@ -9,7 +9,7 @@ class RoleService:
 
     
     async def create_role(self, data:RoleCreate):
-        checkout_role = await self.role_repo.check_role(data.name)
+        checkout_role = await self.role_repo.get_role_by_name(data.name)
 
         if checkout_role:
             return None

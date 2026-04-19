@@ -10,8 +10,8 @@ async def create_default_roles(db:AsyncSession):
     role_repo = RoleRepository(db)
 
     roles = [
-        {"name": "admin", "description": "Administrator"},
-        {"name": "user", "description": "Regular user"},
+        {"name":"admin", "description": "Administrator"},
+        {"name":"user", "description": "Regular user"},
     ]
 
     for role_data in roles:

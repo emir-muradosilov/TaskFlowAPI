@@ -18,7 +18,11 @@ class RoleRepository:
         return role
 
 
-    async def check_role(self, name:str) ->Role|None:
+    async def get_role_by_name(self, name:str) -> Role|None:
         stmt = select(Role).where(Role.name == name)
         role = await self.db.scalar(stmt)
         return role
+
+
+
+

@@ -4,6 +4,8 @@ from sqlalchemy import delete, insert, select, update
 from app.repositories.role import RoleRepository
 #from app.core.security import
 from app.models.role import Role
+from sqlalchemy.orm import selectinload
+
 
 class UserRepository:
 
@@ -29,6 +31,6 @@ class UserRepository:
         
 
     async def get_user_by_email(self, email: str) -> User|None:
-        stmt = select(User).where(User.email == email)
+        stmt = (select(User).where(User.email == email).options(selectinload(User.role)))
         user = await self.db.scalar(stmt)
         return user

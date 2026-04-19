@@ -1,15 +1,33 @@
 from fastapi import FastAPI
+
+from contextlib import asynccontextmanager
 import logging
 import sys
 from app.core.logger import logger
-
-
-
-# Инициализация FastAPI
-app = FastAPI(debug = True)
+from app.db.init_roles import create_default_roles
+from app.db.database import AsyncSessionLocal  
 
 #Подключение Logging
 logger.info("App started")
+
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with AsyncSessionLocal() as db:
+        try:
+            await create_default_roles(db)
+            await db.commit()
+        except Exception as e:
+            await db.rollback()
+            logger.error(f"Ошибка при создании ролей: {e}")
+            raise
+    yield
+
+
+# Инициализация FastAPI
+app = FastAPI(lifespan=lifespan, debug = True)
+
 
 
 # Импорт urls

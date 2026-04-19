@@ -7,8 +7,8 @@ from app.services.user import UserService
 from app.repositories.user import UserRepository
 from app.schemas.user import UserCreate, UserLogin, UserResponse
 from app.core.security import create_access_token
-from app.api.deps import get_current_user
-
+from app.api.deps import get_current_user, get_current_admin_user
+from app.models.user import User
 
 
 router = APIRouter(prefix='/auth', tags=['auth'])
@@ -57,5 +57,12 @@ async def get_me(current_user = Depends(get_current_user)):
         email=current_user.email,
         is_active=current_user.is_active,
     )
+
+
+@router.get('/admin-only')
+async def admin_only(current_user:User = Depends(get_current_admin_user)):
+    return {'message':'You are Admin. Welcome'}
+
+
 
 
